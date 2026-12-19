@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChorusWire Research Data: How We Timed US Sports Games</title>
+<meta name="description" content="How ChorusWire measured the real length of MLB, NFL, NBA and NHL games in 2026: data sources, methods, sample sizes and the results, with links to each full guide.">
+<link rel="canonical" href="https://azeemar3602.github.io/choruswire-data/">
+<style>
+body{font-family:Georgia,'Times New Roman',serif;max-width:760px;margin:40px auto;padding:0 20px;line-height:1.65;color:#1d1d1f;background:#fbfaf7}
+h1{font-size:2rem;line-height:1.2;margin-bottom:.3em}h2{font-size:1.35rem;margin-top:1.8em}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-family:system-ui,sans-serif;font-size:.95rem}
+th,td{border-bottom:1px solid #ddd;padding:.5em .6em;text-align:left}th{background:#f0ede6}
+a{color:#0b5cad}.note{font-size:.9rem;color:#555}footer{margin-top:3em;font-size:.9rem;color:#555;border-top:1px solid #ddd;padding-top:1em}
+</style>
+</head>
+<body>
+<h1>ChorusWire research data: how we timed US sports games</h1>
+<p>Rulebooks say how long the game clock runs, not how long a game takes. <a href="https://choruswire.com/">ChorusWire</a> measured real start-to-finish times from official league data during 2026. This page explains where each number comes from, so anyone can check or reuse it.</p>
+
+<h2>Results</h2>
+<table>
+<tr><th>League</th><th>Average length</th><th>Sample</th><th>Full guide</th></tr>
+<tr><td>MLB</td><td>2 h 45 min (nine-inning games 2:42)</td><td>All 2,429 regular-season games, 2026</td><td><a href="https://choruswire.com/sports/mlb/how-long-is-a-baseball-game-mlb-2026/">Baseball game length</a></td></tr>
+<tr><td>NFL</td><td>3 h 7 min</td><td>192 games, 2026 season</td><td><a href="https://choruswire.com/sports/nfl/how-long-is-an-nfl-game-halftime-season-weeks/">NFL game length</a></td></tr>
+<tr><td>NHL</td><td>2 h 33 min</td><td>459 games, early 2026-27 season</td><td><a href="https://choruswire.com/sports/how-long-is-a-hockey-game-nhl-periods-overtime-shootout/">Hockey game length</a></td></tr>
+<tr><td>NBA</td><td>2 h 19 min</td><td>50 games, December 2026</td><td><a href="https://choruswire.com/sports/nba/how-long-is-an-nba-game-halftime-teams-finals-format/">NBA game length</a></td></tr>
+</table>
+
+<h2>Sources and method</h2>
+<ul>
+<li><b>MLB:</b> game durations and line scores from the official MLB Stats API, one record per game. A suspended game that appeared twice in the feed was counted once, which is why the season total is 2,429 and not 2,430. The same line scores give the innings data: how often games went to extra innings and how often the bottom of the ninth was not needed. See also <a href="https://choruswire.com/sports/mlb/how-mlb-playoffs-work-wild-card-format-game-length/">how the MLB playoffs work</a>.</li>
+<li><b>NFL:</b> start and end times from public nflverse play-by-play data.</li>
+<li><b>NHL:</b> game times from 459 Hockey-Reference game logs, split by how the game ended. Regulation games averaged 2:31, overtime games 2:37 and shootouts 2:45; 20.9% of games went past regulation.</li>
+<li><b>NBA:</b> game times for 50 December games from Basketball-Reference box scores. The sample is smaller because the site limits how many pages can be read per hour.</li>
+</ul>
+<p>Averages are simple means of each game's listed duration. Figures will change as seasons go on, and each full guide says when it was last checked.</p>
+
+<h2>What the numbers show</h2>
+<p>Football has the biggest gap between clock and real time: 60 minutes of clock takes more than three hours. Basketball's 48 minutes take a little over two hours. Baseball has no game clock at all, so its length depends on pitches and scoring; across a full season it still averaged under three hours. For rules, formats and the money side of US sports, see the <a href="https://choruswire.com/us-sports-rules-formats-and-money-explained/">ChorusWire US sports guide</a>.</p>
+
+<footer>Data and write-ups by <a href="https://choruswire.com/about/">ChorusWire</a>. Corrections are welcome through the <a href="https://choruswire.com/contact/">contact page</a>.</footer>
+</body>
+</html>
