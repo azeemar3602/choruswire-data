@@ -29,7 +29,7 @@ a{color:#0b5cad}.note{font-size:.9rem;color:#555}footer{margin-top:3em;font-size
 
 <h2>Sources and method</h2>
 <ul>
-<li><b>MLB:</b> game durations and line scores from the official MLB Stats API, one record per game. A suspended game that appeared twice in the feed was counted once, which is why the season total is 2,429 and not 2,430. The same line scores give the innings data: how often games went to extra innings and how often the bottom of the ninth was not needed. See also <a href="https://choruswire.com/sports/mlb/how-mlb-playoffs-work-wild-card-format-game-length/">how the MLB playoffs work</a>.</li>
+<li><b>MLB:</b> game durations and line scores from the official MLB Stats API, one record per game. Each game was counted once by its ID (a suspended game appears on two dates), and one scheduled game, Orioles at Yankees on Sept. 27, was cancelled, so 2,429 games were played, not 2,430. The same line scores give the innings data: how often games went to extra innings and how often the bottom of the ninth was not needed. See also <a href="https://choruswire.com/sports/mlb/how-mlb-playoffs-work-wild-card-format-game-length/">how the MLB playoffs work</a>.</li>
 <li><b>NFL:</b> start and end times from public nflverse play-by-play data.</li>
 <li><b>NHL:</b> game times from 459 Hockey-Reference game logs, split by how the game ended. Regulation games averaged 2:31, overtime games 2:37 and shootouts 2:45; 20.9% of games went past regulation.</li>
 <li><b>NBA:</b> game times for 50 December games from Basketball-Reference box scores. The sample is smaller because the site limits how many pages can be read per hour.</li>
