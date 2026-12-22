@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stream Calculator: Spotify Money, Billboard Units and RIAA Credit</title>
+<meta name="description" content="Type a number of streams and see the estimated Spotify royalties, Billboard album units and RIAA units, with the math and sources shown.">
+<link rel="canonical" href="https://azeemar3602.github.io/choruswire-data/streaming-calculator.html">
+<style>
+body{font-family:Georgia,'Times New Roman',serif;max-width:760px;margin:40px auto;padding:0 20px;line-height:1.65;color:#1d1d1f;background:#fbfaf7}
+h1{font-size:2rem;line-height:1.2;margin-bottom:.3em}h2{font-size:1.35rem;margin-top:1.8em}
+label{font-family:system-ui,sans-serif;font-weight:600;display:block;margin-top:1em}
+input{font-size:1.5rem;padding:.4em .5em;width:100%;box-sizing:border-box;border:2px solid #0b5cad;border-radius:8px;font-family:system-ui,sans-serif}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-family:system-ui,sans-serif;font-size:.95rem}
+th,td{border-bottom:1px solid #ddd;padding:.6em;text-align:left}td:last-child{font-weight:700;text-align:right}
+a{color:#0b5cad}.note{font-size:.9rem;color:#555}footer{margin-top:3em;font-size:.9rem;color:#555;border-top:1px solid #ddd;padding-top:1em}
+</style>
+</head>
+<body>
+<h1>What are your streams worth?</h1>
+<p>Type a number of streams. The page estimates the Spotify royalties, the Billboard album units and the RIAA units.</p>
+<label for="n">Streams</label>
+<input id="n" type="text" inputmode="numeric" value="1,000,000">
+<table aria-live="polite">
+<tr><td>Spotify royalties, our 2025 average</td><td id="usd"></td></tr>
+<tr><td>Likely range</td><td id="rng"></td></tr>
+<tr><td>Billboard album units, all paid streams</td><td id="paid"></td></tr>
+<tr><td>Billboard album units, all ad-supported streams (2026 rule)</td><td id="free"></td></tr>
+<tr><td>Billboard album units, all ad-supported streams (2027 rule)</td><td id="free27"></td></tr>
+<tr><td>RIAA album units</td><td id="riaa"></td></tr>
+</table>
+<p class="note">Royalties are what all rights holders share (label or distributor, publisher, songwriters), not what the artist takes home. Spotify has no fixed rate per stream.</p>
+<h2>The math</h2>
+<ul>
+<li><b>Money:</b> Spotify said it paid out more than $11 billion for 2025. Divided by an estimated 3.57 trillion Spotify streams, that is about $0.00308 each, with a range of $0.0029 to $0.0033. Every input is listed in <a href="https://choruswire.com/music/how-much-does-spotify-pay-per-stream-2026/">how much Spotify pays per stream</a>.</li>
+<li><b>Billboard:</b> 1,000 paid streams or 2,500 ad-supported streams make one album unit in 2026. From the chart dated Jan. 16, 2027, it takes 1,500 ad-supported streams. See <a href="https://choruswire.com/music/charts/how-billboard-counts-album-units-2026/">how Billboard counts album units</a>.</li>
+<li><b>RIAA:</b> 1,500 streams make one album unit. Gold is 500,000 units and Platinum is 1 million. See <a href="https://choruswire.com/music/riaa-gold-platinum-diamond-certification-how-it-works-2026/">RIAA certifications explained</a>.</li>
+</ul>
+<p>Billboard and the RIAA count US streams only, so use a US number for those rows.</p>
+<footer>Made by <a href="https://choruswire.com/">ChorusWire</a>. Built with AI assistance. More: <a href="./">how we timed US sports games</a>.</footer>
+<script>
+const $=id=>document.getElementById(id),f=(x,d=0)=>x.toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d}),usd=x=>'$'+f(x,x<100?2:0);
+function go(){const n=Number($('n').value.replace(/[^0-9]/g,''))||0;$('usd').textContent=usd(n*.00308);$('rng').textContent=usd(n*.0029)+' to '+usd(n*.0033);$('paid').textContent=f(Math.floor(n/1000));$('free').textContent=f(Math.floor(n/2500));$('free27').textContent=f(Math.floor(n/1500));$('riaa').textContent=f(Math.floor(n/1500))}
+$('n').addEventListener('input',go);$('n').addEventListener('blur',()=>{$('n').value=f(Number($('n').value.replace(/[^0-9]/g,''))||0)});go();
+</script>
+</body>
+</html>
