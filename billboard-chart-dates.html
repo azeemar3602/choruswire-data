@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Billboard Chart Date Calculator: Find the Tracking Week</title>
+<meta name="description" content="Enter any day to see which Billboard chart counts it, when that chart posts and what date it carries. Friday-to-Thursday tracking weeks, worked out in your browser.">
+<link rel="canonical" href="https://azeemar3602.github.io/choruswire-data/billboard-chart-dates.html">
+<style>
+body{font-family:Georgia,'Times New Roman',serif;max-width:760px;margin:40px auto;padding:0 20px;line-height:1.65;color:#1d1d1f;background:#fbfaf7}
+h1{font-size:2rem;line-height:1.2;margin-bottom:.3em}h2{font-size:1.35rem;margin-top:1.8em}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-family:system-ui,sans-serif;font-size:.95rem}
+th,td{border-bottom:1px solid #ddd;padding:.5em .6em;text-align:left}th{background:#f0ede6}
+a{color:#0b5cad}.note{font-size:.9rem;color:#555}footer{margin-top:3em;font-size:.9rem;color:#555;border-top:1px solid #ddd;padding-top:1em}
+</style>
+</head>
+<body>
+<h1>Billboard chart date calculator</h1>
+<p>A Billboard chart is dated more than a week after the listening it measures. Pick the day a song was streamed or an album was sold, and this page gives the chart that counts it.</p>
+<p><label>Day of the stream or sale: <input type="date" id="d" value="2026-02-26"></label></p>
+<table>
+<tr><th>Tracking week</th><td id="w">Feb 20, 2026 to Feb 26, 2026</td></tr>
+<tr><th>Usual posting day</th><td id="p">Tuesday, Mar 3, 2026</td></tr>
+<tr><th>Chart dated</th><td id="c">Saturday, Mar 7, 2026</td></tr>
+</table>
+<h2>How it works</h2>
+<ul>
+<li>The week runs Friday through Thursday.</li>
+<li>The chart normally posts the following Tuesday, five days after the week ends. Holidays can move that day.</li>
+<li>The chart carries the date of the Saturday nine days after the week ends.</li>
+</ul>
+<p>The data comes from Luminate, and Billboard sets the rules. ChorusWire lists <a href="https://choruswire.com/music/charts/what-is-luminate-and-how-it-powers-billboard-charts/">the Luminate tracking week behind all 52 Billboard charts of 2026</a>. The same week is used for both main charts, which measure different things: see <a href="https://choruswire.com/music/charts/billboard-hot-100-vs-billboard-200-what-is-the-difference/">Hot 100 vs. Billboard 200</a>.</p>
+<h2>Checked against real charts</h2>
+<table>
+<tr><th>Tracking week ended</th><th>Chart dated</th></tr>
+<tr><td>Oct 29, 2026</td><td>Nov 7, 2026</td></tr>
+<tr><td>Dec 10, 2026</td><td>Dec 19, 2026</td></tr>
+<tr><td>Dec 17, 2026</td><td>Dec 26, 2026</td></tr>
+</table>
+<p class="note">Applies to the current Friday-to-Thursday chart week. Not affiliated with Billboard or Luminate.</p>
+<footer><a href="index.html">ChorusWire research data</a> · <a href="streaming-calculator.html">Streaming calculator</a></footer>
+<script>
+var M='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+function f(t){return M[t.getUTCMonth()]+' '+t.getUTCDate()+', '+t.getUTCFullYear()}
+function add(t,n){return new Date(t.getTime()+n*864e5)}
+function run(){var v=document.getElementById('d').value;if(!v)return;var t=new Date(v+'T00:00:00Z'),e=add(t,(4-t.getUTCDay()+7)%7);
+document.getElementById('w').textContent=f(add(e,-6))+' to '+f(e);
+document.getElementById('p').textContent='Tuesday, '+f(add(e,5));
+document.getElementById('c').textContent='Saturday, '+f(add(e,9));}
+document.getElementById('d').addEventListener('input',run);run();
+</script>
+</body>
+</html>
